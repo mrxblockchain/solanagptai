@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  # Development app with hot reload
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/target
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_NETWORK=devnet
+      - NEXT_PUBLIC_RPC_URL=http://solana-validator:8899
+    command: npm run dev
+    depends_on:
+      - solana-validator
+    networks:
+      - solana-network
+
+  # Solana validator
+  solana-validator:
+    image: solanalabs/solana:stable
+    command:
+      - solana-test-validator
+      - --ledger /ledger
+      - --rpc-port 8899
+      - --ws-port 8900
+      - --entrypoint stake
+      - --mint stake
+      - --allow-root
+      - --reset
+    ports:
+      - "8899:8899"
+      - "8900:8900"
+    volumes:
+      - solana-ledger:/ledger
+    networks:
+      - solana-network
+
+volumes:
+  solana-ledger:
+
+networks:
+  solana-network:
+    driver: bridge

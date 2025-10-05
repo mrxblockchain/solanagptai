@@ -1,0 +1,40 @@
+FROM node:18-alpine
+
+# Install system dependencies
+RUN apk add --no-cache \
+    bash \
+    curl \
+    git \
+    && rm -rf /var/cache/apk/*
+
+# Install Solana CLI
+RUN sh -c "$(curl -sSfL https://release.solana.com/stable/install)" && \
+    mv /root/.local/share/solana/install/active_release/bin/solana /usr/local/bin && \
+    mv /root/.local/share/solana/install/active_release/bin/solana-keygen /usr/local/bin
+
+# Install Rust and Cargo
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+ENV PATH="/root/.cargo/bin:${PATH}"
+
+# Install Anchor CLI
+RUN cargo install --git https://github.com/coral-xyz/anchor --tag v0.30.1 anchor-cli --locked
+
+# Create app directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci
+
+# Copy source code
+COPY . .
+
+EXPOSE 3000
+
+ENV NODE_ENV=development
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
+
+CMD ["npm", "run", "dev"]

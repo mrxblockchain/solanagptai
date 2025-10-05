@@ -1,0 +1,135 @@
+solana-mrx-defi/
+├── README.md
+├── SECURITY.md
+├── docker-compose.yml
+├── Dockerfile
+├── .env.example
+├── package.json
+├── tsconfig.json
+├── Anchor.toml
+├── Cargo.toml
+├── programs/
+│   ├── private-token/
+│   │   ├── Cargo.toml
+│   │   └── src/
+│   │       ├── lib.rs
+│   │       ├── state.rs
+│   │       ├── error.rs
+│   │       └── utils.rs
+│   ├── flash-loan-vault/
+│   │   ├── Cargo.toml
+│   │   └── src/
+│   │       ├── lib.rs
+│   │       ├── strategies.rs
+│   │       ├── vault.rs
+│   │       └── error.rs
+│   └── liquidity-manager/
+│       ├── Cargo.toml
+│       └── src/
+│           ├── lib.rs
+│           ├── pool.rs
+│           ├── position.rs
+│           └── error.rs
+├── app/
+│   ├── src/
+│   │   ├── app.tsx
+│   │   ├── pages/
+│   │   │   ├── _app.tsx
+│   │   │   ├── _document.tsx
+│   │   │   ├── dashboard.tsx
+│   │   │   ├── private-mining.tsx
+│   │   │   ├── flash-loan.tsx
+│   │   │   ├── liquidity.tsx
+│   │   │   ├── wallet-manager.tsx
+│   │   │   └── user-management.tsx
+│   │   ├── components/
+│   │   │   ├── ui/
+│   │   │   │   ├── button.tsx
+│   │   │   │   ├── input.tsx
+│   │   │   │   ├── card.tsx
+│   │   │   │   ├── modal.tsx
+│   │   │   │   ├── alert.tsx
+│   │   │   │   └── loading.tsx
+│   │   │   ├── wallet/
+│   │   │   │   ├── wallet-selector.tsx
+│   │   │   │   ├── wallet-info.tsx
+│   │   │   │   └── transaction-history.tsx
+│   │   │   ├── mining/
+│   │   │   │   ├── mining-panel.tsx
+│   │   │   │   ├── stats-display.tsx
+│   │   │   │   └── reward-calculator.tsx
+│   │   │   ├── flash-loan/
+│   │   │   │   ├── strategy-selector.tsx
+│   │   │   │   ├── loan-executor.tsx
+│   │   │   │   └── profit-display.tsx
+│   │   │   ├── liquidity/
+│   │   │   │   ├── pool-creator.tsx
+│   │   │   │   ├── position-manager.tsx
+│   │   │   │   └── yield-farming.tsx
+│   │   │   └── security/
+│   │   │       ├── access-control.tsx
+│   │   │       ├── encryption.tsx
+│   │   │       └── backup-system.tsx
+│   │   ├── hooks/
+│   │   │   ├── use-wallet.ts
+│   │   │   ├── use-private-token.ts
+│   │   │   ├── use-flash-loan.ts
+│   │   │   ├── use-liquidity.ts
+│   │   │   ├── use-security.ts
+│   │   │   └── use-user-management.ts
+│   │   ├── utils/
+│   │   │   ├── crypto.ts
+│   │   │   ├── validation.ts
+│   │   │   ├── constants.ts
+│   │   │   └── helpers.ts
+│   │   ├── types/
+│   │   │   ├── wallet.ts
+│   │   │   ├── token.ts
+│   │   │   ├── transaction.ts
+│   │   │   └── user.ts
+│   │   └── styles/
+│   │       └── globals.css
+│   ├── public/
+│   │   ├── favicon.ico
+│   │   └── assets/
+│   │       ├── images/
+│   │       └── icons/
+│   └── package.json
+├── scripts/
+│   ├── setup.sh
+│   ├── security/
+│   │   ├── generate-keys.ts
+│   │   ├── encrypt-config.ts
+│   │   └── backup-system.ts
+│   ├── deployment/
+│   │   ├── deploy-private.sh
+│   │   └── upgrade-programs.sh
+│   └── automation/
+│       ├── private-miner.ts
+│       ├── flash-loan-bot.ts
+│       └── liquidity-manager.ts
+├── tests/
+│   ├── security/
+│   │   ├── access-control.test.ts
+│   │   └── encryption.test.ts
+│   ├── integration/
+│   │   ├── full-workflow.test.ts
+│   │   └── multi-wallet.test.ts
+│   └── unit/
+│       ├── private-token.test.ts
+│       ├── flash-loan.test.ts
+│       └── liquidity-manager.test.ts
+├── docs/
+│   ├── SECURITY_GUIDE.md
+│   ├── USER_MANUAL.md
+│   └── API_REFERENCE.md
+├── config/
+│   ├── security/
+│   │   ├── encryption-keys.json
+│   │   └── access-list.json
+│   └── environments/
+│       ├── development.env
+│       ├── staging.env
+│       └── production.env
+└── backups/
+    └── encrypted/
