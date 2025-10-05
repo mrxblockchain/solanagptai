@@ -41,7 +41,6 @@ Deploy Solana programs:
 ```bash
 npm run deploy:programs
 ```
-
 ## License
 
 MIT
